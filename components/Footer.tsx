@@ -1,122 +1,116 @@
 import React from 'react';
+import { ExternalLink } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
-import { Mail, Phone, MapPin, Hash, ShieldCheck, Server, Github, ExternalLink } from 'lucide-react';
 
-const Footer: React.FC = () => {
-  const { t, language } = useLanguage();
-
-  const CONTACT_INFO = {
-    email: 'Farzad.azizi@gmail.com',
-    phone: '+989114904898',
-    whatsapp_url: 'https://wa.me/989114904898',
-    github_url: 'https://github.com/farspb'
-  };
+export const Footer: React.FC = () => {
+  const { dict } = useLanguage();
 
   return (
-    <footer className="bg-[#050505] text-white pt-20 pb-8 border-t border-gray-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-16 mb-16">
-          
-          {/* Brand Column */}
-          <div className="space-y-6">
+    <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F17] text-slate-600 dark:text-slate-400">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+          {/* Brand Summary */}
+          <div className="md:col-span-6 space-y-2">
             <div className="flex items-center gap-2">
-               <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary-600 text-white">
-                   <Hash className="w-6 h-6" />
-               </div>
-              <span className="text-3xl font-bold tracking-tighter text-white">
-                {language === 'fa' ? 'کالا' : 'kala'}
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 32 32"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+              >
+                <rect width="32" height="32" rx="7" className="fill-amber-500" />
+                <path
+                  d="M7 20.5L12.5 14.5L17 18L24.5 9.5"
+                  stroke="#0B0F17"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M20.5 9.5H24.5V13.5"
+                  stroke="#0B0F17"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              <span className="text-base font-bold text-slate-900 dark:text-slate-100">
+                {dict.brand.name}
               </span>
             </div>
-            <p className="text-gray-400 leading-relaxed text-sm">
-              {t.footer.desc}
+            <p className="text-xs sm:text-sm leading-relaxed max-w-xl">
+              {dict.footer.description}
             </p>
-            
-            {/* GitHub Info Section */}
-            <div className="pt-4 border-t border-white/5">
-                <a 
-                  href={CONTACT_INFO.github_url} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-3 group text-gray-400 hover:text-white transition-all"
-                >
-                  <div className="p-2 rounded-lg bg-white/5 border border-white/10 group-hover:border-primary-500/50 transition-colors">
-                    <Github className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-[10px] font-black uppercase tracking-widest text-primary-500">{t.footer.github_label}</div>
-                    <div className="text-sm font-mono flex items-center gap-1 group-hover:underline">
-                      farspb <ExternalLink className="w-3 h-3" />
-                    </div>
-                  </div>
-                </a>
-            </div>
-
-            <div className="flex gap-4 pt-2">
-                <div className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-400 flex items-center gap-1">
-                    <ShieldCheck className="w-3 h-3 text-green-500" />
-                    Secure DB
-                </div>
-                <div className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-400 flex items-center gap-1">
-                    <Server className="w-3 h-3 text-blue-500" />
-                    24/7 Uptime
-                </div>
-            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-500">
+              {dict.footer.stabilityNote}
+            </p>
           </div>
 
-          {/* Contact Details Column */}
-          <div className="space-y-6">
-            <h4 className="text-lg font-bold text-white relative inline-block">
-              {t.footer.contact_title}
-              <span className="absolute -bottom-2 right-0 left-0 h-1 bg-gradient-to-r from-primary-600 to-transparent rounded-full rtl:bg-gradient-to-l"></span>
+          {/* Trusted Sources */}
+          <div className="md:col-span-3 space-y-1.5">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-900 dark:text-slate-200">
+              {dict.footer.sourcesTitle}
             </h4>
-            <div className="space-y-4 text-gray-400 text-sm">
-              <div className="flex items-start gap-4 group">
-                <MapPin className="w-5 h-5 text-primary-500 mt-0.5 group-hover:text-white transition-colors" />
-                <span className="group-hover:text-gray-200 transition-colors">{t.footer.address_label} {t.footer.address_value}</span>
-              </div>
-              <div className="flex items-center gap-4 group">
-                <Mail className="w-5 h-5 text-primary-500 group-hover:text-white transition-colors" />
-                <span className="group-hover:text-gray-200 transition-colors font-mono">{CONTACT_INFO.email}</span>
-              </div>
-              <div className="flex items-center gap-4 group">
-                <Phone className="w-5 h-5 text-primary-500 group-hover:text-white transition-colors" />
-                <span dir="ltr" className={`group-hover:text-gray-200 transition-colors font-mono ${language === 'fa' ? 'text-right' : ''}`}>{CONTACT_INFO.phone}</span>
-              </div>
-            </div>
+            <p className="text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+              {dict.footer.sourcesList}
+            </p>
           </div>
 
-          {/* WhatsApp / Action Column */}
-          <div className="flex flex-col items-start md:items-end justify-center space-y-6">
-             <div className="bg-gradient-to-br from-gray-900 to-black p-6 rounded-2xl border border-gray-800 w-full md:w-auto">
-                 <p className="text-gray-400 text-sm mb-4 text-center md:text-start rtl:md:text-right">Start your digital transformation today.</p>
-                 <a 
-                    href={CONTACT_INFO.whatsapp_url} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white px-8 py-3 rounded-xl font-bold shadow-lg shadow-green-900/20 transition-all transform hover:-translate-y-1 w-full"
-                 >
-                    <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.008-.57-.008-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
-                    </svg>
-                    <span>{t.footer.whatsapp_label}</span>
-                 </a>
-             </div>
+          {/* Sharp Design Studio Attribution + #Design Logo */}
+          <div className="md:col-span-3 flex flex-col md:items-end gap-2">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
+              {dict.brand.designedBy}
+            </span>
+            <a
+              href={dict.brand.studioUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#121824] hover:border-amber-500/60 hover:bg-amber-500/5 transition-colors group"
+            >
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 28 28"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
+                className="shrink-0"
+              >
+                <rect width="28" height="28" rx="6" className="fill-slate-900 dark:fill-amber-500" />
+                <path
+                  d="M11 7.5L9 20.5M19 7.5L17 20.5M6.5 11.5H21.5M5.5 16.5H20.5"
+                  className="stroke-amber-400 dark:stroke-slate-950"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <div className="flex flex-col leading-tight">
+                <span className="text-xs font-bold text-slate-900 dark:text-slate-100">
+                  {dict.brand.studio}
+                </span>
+                <span className="text-[11px] font-mono font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1">
+                  {dict.brand.studioLogo}
+                  <ExternalLink className="w-3 h-3 opacity-75 group-hover:opacity-100" />
+                </span>
+              </div>
+            </a>
           </div>
-
         </div>
 
-        {/* Copyright & Designer */}
-        <div className="pt-8 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-gray-500">
-          <div>
-            &copy; {new Date().getFullYear()} {language === 'fa' ? '#کالا' : '#kala'}. {t.footer.rights}
-          </div>
-          <div className="font-mono text-gray-500 bg-gray-900 px-4 py-2 rounded-lg border border-gray-800">
-            {t.footer.design_by}
-          </div>
+        <div className="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <span>{dict.footer.rights}</span>
+          <a
+            href={dict.brand.studioUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-mono hover:text-amber-500 transition-colors"
+          >
+            SharpDesign.ir
+          </a>
         </div>
       </div>
     </footer>
   );
 };
-
-export default Footer;

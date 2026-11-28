@@ -1,19 +1,28 @@
 {
-  "name": "sharpkalav20",
+  "name": "sharpsignal",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "tsx server.ts",
     "build": "vite build",
+    "start": "node server.ts",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
+    "astronomy-engine": "^2.1.19",
+    "express": "^5.3.0",
+    "lightweight-charts": "^5.3.0",
     "lucide-react": "^0.562.0",
     "motion": "^12.42.2",
     "react": "^19.2.3",
     "react-dom": "^19.2.3",
-    "react-router-dom": "^7.11.0"
+    "react-router-dom": "^7.11.0",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15"
   },
   "devDependencies": {
     "@types/node": "^22.14.0",

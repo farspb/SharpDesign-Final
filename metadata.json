@@ -1,6 +1,8 @@
 {
-  "name": "SharpKalaV20",
-  "description": "Professional programming, web design, and application development agency. Expert in Full Stack solutions.",
+  "name": "SharpSignal",
+  "description": "SharpSignal — Live Bitcoin quantitative signal terminal and real-time Iranian Tether (USDT/Toman & Rial) rate monitor via Nobitex, Wallex, Bitpin, Tabdeal, and OMPFinex, powered by 50 indicators and Gemini AI reasoning. Designed by Sharp Design Studio (SharpDesign.ir).",
   "requestFramePermissions": [],
-  "majorCapabilities": []
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
 }

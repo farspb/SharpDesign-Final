@@ -1,31 +1,35 @@
 import React from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
-import { ThemeProvider } from './contexts/ThemeContext';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { LanguageProvider } from './contexts/LanguageContext';
-import { AuthProvider } from './contexts/AuthContext';
-import Home from './pages/Home';
-import CryptoSignals from './pages/CryptoSignals';
-import StockSignals from './pages/StockSignals';
-import Astrology from './pages/Astrology';
-import News from './pages/News';
-import Auth from './pages/Auth';
+import { ThemeProvider } from './contexts/ThemeContext';
+import { MarketProvider } from './contexts/MarketContext';
+import { Header } from './components/Header';
+import { Footer } from './components/Footer';
+import { Terminal } from './pages/Terminal';
+import { Cosmic } from './pages/Cosmic';
+import { News } from './pages/News';
 
-const App: React.FC = () => {
+export const App: React.FC = () => {
   return (
     <ThemeProvider>
       <LanguageProvider>
-        <AuthProvider>
-            <Router>
+        <MarketProvider>
+          <HashRouter>
+            <div className="min-h-screen flex flex-col bg-[#F8FAFC] dark:bg-[#0B0F17] text-slate-900 dark:text-slate-100 transition-colors duration-200">
+              <Header />
+              <main className="flex-1 w-full">
                 <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/auth" element={<Auth />} />
-                    <Route path="/crypto" element={<CryptoSignals />} />
-                    <Route path="/stock" element={<StockSignals />} />
-                    <Route path="/astrology" element={<Astrology />} />
-                    <Route path="/news" element={<News />} />
+                  <Route path="/" element={<Terminal />} />
+                  <Route path="/crypto" element={<Terminal />} />
+                  <Route path="/cosmic" element={<Cosmic />} />
+                  <Route path="/news" element={<News />} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
-            </Router>
-        </AuthProvider>
+              </main>
+              <Footer />
+            </div>
+          </HashRouter>
+        </MarketProvider>
       </LanguageProvider>
     </ThemeProvider>
   );
